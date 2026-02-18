@@ -1,0 +1,74 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "notify-sample",
+    srcs = [
+        "notify-sample.cpp",
+        "sample-ids.hpp",
+    ],
+    dynamic_deps = [
+        "//:vsomeip3",
+        # "//:vsomeip3-cfg",
+    ],
+    deps = [
+        "//:vsomeip3_interface",
+    ] + select({
+        "@platforms//cpu:aarch64": ["@gcc_toolchain_aarch64//:libstdcxx"],
+        "@platforms//cpu:armv7": ["@gcc_toolchain_armv7//:libstdcxx"],
+        "@platforms//cpu:x86_64": ["@gcc_toolchain_x86_64//:libstdcxx"],
+    }),
+)
+
+cc_binary(
+    name = "subscribe-sample",
+    srcs = [
+        "sample-ids.hpp",
+        "subscribe-sample.cpp",
+    ],
+    dynamic_deps = [
+        "//:vsomeip3",
+    ],
+    deps = [
+        "//:vsomeip3_interface",
+    ] + select({
+        "@platforms//cpu:aarch64": ["@gcc_toolchain_aarch64//:libstdcxx"],
+        "@platforms//cpu:armv7": ["@gcc_toolchain_armv7//:libstdcxx"],
+        "@platforms//cpu:x86_64": ["@gcc_toolchain_x86_64//:libstdcxx"],
+    }),
+)
+
+cc_binary(
+    name = "request-sample",
+    srcs = [
+        "request-sample.cpp",
+        "sample-ids.hpp",
+    ],
+    dynamic_deps = [
+        "//:vsomeip3",
+    ],
+    deps = [
+        "//:vsomeip3_interface",
+    ] + select({
+        "@platforms//cpu:aarch64": ["@gcc_toolchain_aarch64//:libstdcxx"],
+        "@platforms//cpu:armv7": ["@gcc_toolchain_armv7//:libstdcxx"],
+        "@platforms//cpu:x86_64": ["@gcc_toolchain_x86_64//:libstdcxx"],
+    }),
+)
+
+cc_binary(
+    name = "response-sample",
+    srcs = [
+        "response-sample.cpp",
+        "sample-ids.hpp",
+    ],
+    dynamic_deps = [
+        "//:vsomeip3",
+    ],
+    deps = [
+        "//:vsomeip3_interface",
+    ] + select({
+        "@platforms//cpu:aarch64": ["@gcc_toolchain_aarch64//:libstdcxx"],
+        "@platforms//cpu:armv7": ["@gcc_toolchain_armv7//:libstdcxx"],
+        "@platforms//cpu:x86_64": ["@gcc_toolchain_x86_64//:libstdcxx"],
+    }),
+)

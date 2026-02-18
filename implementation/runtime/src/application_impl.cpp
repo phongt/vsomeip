@@ -13,6 +13,10 @@
 #include <boost/asio/ip/tcp.hpp>
 #include <boost/exception/diagnostic_information.hpp>
 
+#if defined(__linux__) || defined(__QNX__)
+#include <boost/asio/detail/posix_signal_blocker.hpp>
+#endif
+
 #if defined(__linux__)
 #include <dlfcn.h>
 #include <sys/syscall.h>
